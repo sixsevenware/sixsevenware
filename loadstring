@@ -1,1 +1,1 @@
-loadstring(game:HttpGet("https://raw.githubusercontent.com/HiyokoPVp/HIYOKO-VAPE/refs/heads/main/NewMainScript.lua"))()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/sixsevenware/HIYOKO-VAPE/refs/heads/main/NewMainScript.lua"))()git status
