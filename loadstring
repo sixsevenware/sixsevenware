@@ -1,1 +1,17 @@
-loadstring(game:HttpGet("https://raw.githubusercontent.com/sixsevenware/sixsevenware/refs/heads/main/NewMainScript.lua"))()
+local function fetch(u)
+	for i = 1, 6 do
+		local ok, r = pcall(function()
+			return game:HttpGet(u, true)
+		end)
+		if ok and type(r) == 'string' and #r > 500 and not r:find('HttpGet failed') and not r:find('404: Not Found') then
+			return r
+		end
+		task.wait(1.5)
+	end
+	return nil
+end
+local src = fetch('https://raw.githubusercontent.com/sixsevenware/sixsevenware/refs/heads/main/NewMainScript.lua')
+assert(src, 'sixsevenware: failed to fetch NewMainScript.lua (CDN lag? run again)')
+local fn, err = loadstring(src, 'NewMainScript')
+assert(fn, 'sixsevenware: ' .. tostring(err))
+fn()

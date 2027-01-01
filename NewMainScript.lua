@@ -42,12 +42,12 @@ end
 
 if not shared.VapeDeveloper then
 	local _, subbed = pcall(function()
-		return game:HttpGet('https://github.com/sixsevenware/sixsevenware')
+		return game:HttpGet('https://api.github.com/repos/sixsevenware/sixsevenware/commits/main')
 	end)
-	local commit = subbed:find('currentOid')
-	commit = commit and subbed:sub(commit + 13, commit + 52) or nil
-	commit = commit and #commit == 40 and commit or 'main'
-	if commit == 'main' or (isfile('newvape/profiles/commit.txt') and readfile('newvape/profiles/commit.txt') or '') ~= commit then
+	local commit = subbed:find('"sha":"')
+	commit = commit and subbed:sub(commit + 7, commit + 46) or nil
+	commit = commit and #commit == 40 and commit or 'refs/heads/main'
+	if commit == 'refs/heads/main' or (isfile('newvape/profiles/commit.txt') and readfile('newvape/profiles/commit.txt') or '') ~= commit then
 		wipeFolder('newvape')
 		wipeFolder('newvape/games')
 		wipeFolder('newvape/guis')
