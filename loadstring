@@ -3,7 +3,7 @@ local function fetch(u)
 		local ok, r = pcall(function()
 			return game:HttpGet(u, true)
 		end)
-		if ok and type(r) == 'string' and #r > 500 and not r:find('HttpGet failed') and not r:find('404: Not Found') then
+		if ok and type(r) == 'string' and #r > 500 and not r:find('^HttpGet failed') and not r:find('^404') then
 			return r
 		end
 		task.wait(1.5)

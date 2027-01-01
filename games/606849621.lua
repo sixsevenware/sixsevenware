@@ -10,7 +10,7 @@ end
 local function downloadFile(path, func)
 	if not isfile(path) then
 		local suc, res = pcall(function() return game:HttpGet('https://raw.githubusercontent.com/7GrandDadPGN/VapeV4ForRoblox/'..readfile('newvape/profiles/commit.txt')..'/'..select(1, path:gsub('newvape/', '')), true) end)
-		if not suc or type(res) ~= 'string' or res == '404: Not Found' or res:find('HttpGet failed') then error(res) end
+		if not suc or type(res) ~= 'string' or res == '404: Not Found' or res:find('^HttpGet failed') then error(res) end
 		if path:find('.lua') then res = '--This watermark is used to delete the file if its cached, remove it to make the file persist after vape updates.\n'..res end
 		writefile(path, res)
 	end
