@@ -17,7 +17,7 @@ local function downloadFile(path, func)
 		local suc, res = pcall(function()
 			return game:HttpGet('https://raw.githubusercontent.com/sixsevenware/sixsevenware/'..readfile('newvape/profiles/commit.txt')..'/'..select(1, path:gsub('newvape/', '')), true)
 		end)
-		if not suc or res == '404: Not Found' then
+		if not suc or type(res) ~= 'string' or res == '404: Not Found' or res:find('HttpGet failed') then
 			error(res)
 		end
 		if path:find('.lua') then
