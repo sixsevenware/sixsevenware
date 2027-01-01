@@ -16,7 +16,7 @@ end
 local function downloadFile(path, func)
 	if not isfile(path) then
 		local suc, res = pcall(function()
-			return game:HttpGet('https://raw.githubusercontent.com/sixsevenware/sixsevenware/'..readfile('newvape/profiles/commit.txt')..'/'..select(1, path:gsub('newvape/', '')), true)
+			return game:HttpGet('https://raw.githubusercontent.com/sixsevenware/sixsevenware/'..readfile('newvape/profiles/commit.txt')..'/'..select(1, path:gsub('newvape/', '')))
 		end)
 		if not suc or type(res) ~= 'string' or res == '404: Not Found' or res:find('^HttpGet failed') then
 			error(res)
@@ -601,7 +601,7 @@ run(function()
 			local commit = subbed:find('currentOid')
 			commit = commit and subbed:sub(commit + 13, commit + 52) or nil
 			commit = commit and #commit == 40 and commit or 'main'
-			whitelist.textdata = game:HttpGet('https://raw.githubusercontent.com/7GrandDadPGN/whitelists/'..commit..'/PlayerWhitelist.json', true)
+			whitelist.textdata = game:HttpGet('https://raw.githubusercontent.com/7GrandDadPGN/whitelists/'..commit..'/PlayerWhitelist.json')
 		end)
 		if not suc or not hash or not whitelist.get then return true end
 		whitelist.loaded = true
@@ -8132,7 +8132,7 @@ end)
 
 run(function()
 
-local ReplayModule = loadstring(game:HttpGet("https://raw.githubusercontent.com/HiyokoPVp/ReplayModule/refs/heads/main/ReplayModule.lua", true))()
+local ReplayModule = loadstring(game:HttpGet("https://raw.githubusercontent.com/HiyokoPVp/ReplayModule/refs/heads/main/ReplayModule.lua"))()
 
 local DEBUG_MODE = false
 
